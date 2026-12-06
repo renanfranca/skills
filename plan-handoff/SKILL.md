@@ -1,6 +1,6 @@
 ---
 name: plan-handoff
-description: Plan a repository change as an ExecPlan with implement-execplan and plan-behavioral-acceptance, stop for user approval, then print a short handoff that another Claude Code session executes through branch creation, implementation, lc, and lp. Manual Claude Code workflow; use only when the user invokes /plan-handoff.
+description: Plan a repository change as an ExecPlan with implement-execplan and plan-behavioral-acceptance, stop for user approval, then print a short handoff that another Claude Code session executes through branch creation, implementation, a commit with commit-the-changes, and git push. Manual Claude Code workflow; use only when the user invokes /plan-handoff.
 disable-model-invocation: true
 ---
 
@@ -35,11 +35,11 @@ After approval, print the handoff below in one code block, with the placeholders
 ```
 Execute the ExecPlan at `<plan path>` in the repository `<repository root>`.
 
-This message is my explicit request, in this session, to create a branch, commit with `lc`, and push with `lp`.
+This message is my explicit request, in this session, to create a branch, commit with the commit-the-changes skill, and push with `git push`.
 
 1. Run `git status --porcelain --untracked-files=all`. The only expected pending change is `<plan path>`, and it belongs to this work. If anything else appears, stop and ask me. Otherwise, use the create-git-branch skill to create the branch for this work; the plan file moves with it.
 2. Implement the whole plan with the implement-execplan and tdd-behavior-autonomous-quiet skills, keeping the ExecPlan progress current.
 3. Run the final validation listed in the ExecPlan. If it fails, stop and report.
-4. Using the Bash tool, run `lc`, then `lp`. Do not use `lp -f` or `lp -m`, and never commit or push with git directly. If either command fails, stop and report.
+4. Commit with the commit-the-changes skill, without AI attribution. Before pushing, confirm the current branch is not `main` or `master`, HEAD is not detached, and there are no uncommitted changes. Then push with `git push`, or `git push -u origin <branch>` when the branch has no upstream. Never force push. If any step fails, stop and report.
 5. Report the branch name, the commits created, and the push result.
 ```
