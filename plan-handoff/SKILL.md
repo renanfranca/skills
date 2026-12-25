@@ -45,7 +45,7 @@ This message is my explicit request, in this session, to create a branch, commit
 
 1. Run `git status --porcelain --untracked-files=all`. The only expected pending change is `<plan path>`, and it belongs to this work. If anything else appears, stop and ask me. Otherwise, use the create-git-branch skill to create the branch for this work; the plan file moves with it.
 2. Implement the whole plan with the implement-execplan and tdd-behavior-autonomous-quiet skills, keeping the ExecPlan progress current.
-3. Run the final validation listed in the ExecPlan. If it fails, stop and report.
+3. Before each commit, including commits made during step 2, run the reviews that the repository's instructions require for the changed files and fix their findings. Do the last review before the final validation, then run the final validation listed in the ExecPlan. If it fails, stop and report.
 4. Commit with the commit-the-changes skill, without AI attribution. Before pushing, confirm the current branch is not `main` or `master`, HEAD is not detached, and there are no uncommitted changes. Then push with `git push`, or `git push -u origin <branch>` when the branch has no upstream. Never force push. If any step fails, stop and report.
 5. Report the branch name, the commits created, and the push result.
 ```
