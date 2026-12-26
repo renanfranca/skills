@@ -1,16 +1,18 @@
 ---
 name: plan-behavioral-acceptance
-description: Deepen behavioral acceptance criteria during Codex planning or ExecPlan preparation, grounding expectations in repository sources and mapping them to planned verification and evidence. Complement implement-execplan for acceptance quality; do not use to implement changes or report execution as complete.
+description: Deepen behavioral acceptance criteria during planning (in conversation or in an ExecPlan), grounding expectations in repository sources and mapping them to planned verification and evidence. Can be used standalone or alongside implement-execplan; do not use to implement changes or report execution as complete.
 ---
 
 # Plan Behavioral Acceptance
 
-Deliver a plan with verifiable behavioral expectations and the evidence an
-executor must obtain. Work in the existing planning document; reuse repository
+Deliver verifiable behavioral expectations and the evidence implementation must
+obtain. Present them directly in the planning response by default, or inside an
+existing planning document when one is already in use; do not create a new plan
+file or separate acceptance tracker just for this skill. Reuse repository
 documents, tests, and records. When working with an ExecPlan,
 [implement-execplan](../implement-execplan/SKILL.md) owns its structure and
-maintenance. Enrich its milestones and validation without imposing another
-template or creating a separate acceptance tracker.
+maintenance; enrich its milestones and validation without imposing another
+template.
 
 ## Ground the expectations
 
@@ -61,24 +63,26 @@ otherwise take damage.
 
 Reuse a test or record that already demonstrates the criterion; do not add a
 duplicate. If coverage is insufficient, describe the missing behavioral check
-through a public or stable path for the executor to add. Avoid checks tied to
-internal topology or expected values derived from production decision logic.
+through a public or stable path to add during implementation. Avoid checks tied
+to internal topology or expected values derived from production decision logic.
 
-## Prepare the execution handoff
+## Record acceptance and verification
 
 Associate every criterion with its source, context/action/result example,
 planned verification (existing test or record, exact command or manual
 procedure), expected evidence, and any coverage gap. Keep these associations
-in the plan's existing acceptance and validation content.
+concise in the conversation plan, or inside the existing planning document's
+acceptance and validation content when using one.
 
-Write explicit obligations into the plan for the executor, before delivery:
+State the verification obligations to satisfy before calling implementation
+complete (whether executed in the same session or handed off):
 
 - Recheck expectation correctness against the cited sources and approved
   exceptions, separately from checking whether the tests demonstrate it.
-- Perform the planned verification and record evidence obtained for each
+- Perform the planned verification and report the evidence obtained for each
   criterion: command/procedure, observed result, and relevant assertion or
   artifact location. A suite's success alone does not establish every criterion.
-- Record missing coverage, failed checks, and unverified criteria before
+- Report missing coverage, failed checks, and unverified criteria before
   delivery; do not present a criterion with an unresolved gap as satisfied.
 
 Label planned checks and expected evidence separately from observed results.
