@@ -1,6 +1,6 @@
 ---
 name: review-handoff
-description: Critically review work that another Claude Code session implemented from a plan-handoff ExecPlan, judging plan conformance, deviations, unnecessary work, and simplification opportunities, then propose fixes without editing anything. Manual Claude Code workflow for the session that wrote the plan; use only when the user invokes /review-handoff.
+description: Critically review work that another agent session implemented from a plan-handoff ExecPlan, judging plan conformance, deviations, unnecessary work, and simplification opportunities, then propose fixes without editing anything. Manual workflow for the session that wrote the plan; use only when the user invokes /review-handoff or explicitly asks for review-handoff.
 disable-model-invocation: true
 ---
 
@@ -51,6 +51,6 @@ Reply in the user's language, in this order:
 1. **Verdict**: ready for a pull request, ready after fixes, or needs rework, in one or two sentences.
 2. **Validation run**: `none`, or each command with its result and why it ran.
 3. **Findings**: numbered, most important first. Each has its axis, `file:line`, the problem, and a concrete proposal.
-4. **Next step**: ask which findings to apply. Suggest fixing small ones in this session after approval, and planning larger ones with `/plan-handoff`.
+4. **Next step**: ask which findings to apply. Suggest fixing small ones in this session after approval, and planning larger ones with the `plan-handoff` skill.
 
 Then end the turn and wait for the user's decision.

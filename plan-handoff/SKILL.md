@@ -1,6 +1,6 @@
 ---
 name: plan-handoff
-description: Plan a repository change as an ExecPlan with implement-execplan and plan-behavioral-acceptance, stop for user approval, then print a short handoff that another Claude Code session executes through branch creation, implementation, a commit with commit-the-changes, and git push. Manual Claude Code workflow; use only when the user invokes /plan-handoff.
+description: Plan a repository change as an ExecPlan with implement-execplan and plan-behavioral-acceptance, stop for user approval, then print a short handoff that another agent session executes through branch creation, implementation, a commit with commit-the-changes, and git push. Manual workflow; use only when the user invokes /plan-handoff or explicitly asks for plan-handoff.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ Plan the requested work in this session and hand execution to a new session that
 
 ## Language
 
-Talk to the user in the language their instructions (CLAUDE.md) require, even though this skill, the ExecPlan skills, and the handoff are written in English. The handoff keeps its first line in Brazilian Portuguese so the executor session also replies in that language.
+Talk to the user in the language their instructions (e.g. `CLAUDE.md`, `AGENTS.md`, or `GEMINI.md`) require, even though this skill, the ExecPlan skills, and the handoff are written in English. The handoff keeps its first line in Brazilian Portuguese so the executor session also replies in that language.
 
 ## Check the starting state
 
@@ -37,7 +37,7 @@ Summarize the plan in a few lines with its path, then stop and ask the user to a
 After approval, print the handoff below in one code block, with the placeholders filled. Do not copy plan content into it; the ExecPlan is the single source of truth. Then end the turn.
 
 ```
-Responda em português do Brasil durante toda esta sessão, conforme o CLAUDE.md, mesmo que esta mensagem esteja em inglês. Código, commits e arquivos seguem o idioma do projeto.
+Responda em português do Brasil durante toda esta sessão, mesmo que esta mensagem esteja em inglês. Código, commits e arquivos seguem o idioma do projeto.
 
 Execute the ExecPlan at `<plan path>` in the repository `<repository root>`.
 
