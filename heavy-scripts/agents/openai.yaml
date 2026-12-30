@@ -1,0 +1,6 @@
+interface:
+  display_name: "Heavy Scripts"
+  short_description: "Make heavy scripts share the CPU evenly"
+  default_prompt: "Use $heavy-scripts to make this script run in a CPU group of its own."
+policy:
+  allow_implicit_invocation: true
